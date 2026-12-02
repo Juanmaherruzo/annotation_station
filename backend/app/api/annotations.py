@@ -1,11 +1,10 @@
 import json
-from datetime import datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlmodel import Session, select
 
-from app.db.models import Annotation, Image, ImageStatus, LabelClass
+from app.db.models import Annotation, Image, ImageStatus, LabelClass, utc_now
 from app.db.session import get_session
 from app.schemas.annotations import AnnotationCreate, AnnotationRead, AnnotationUpdate
 
@@ -109,7 +108,7 @@ def update_annotation(
                 status_code=400, detail="Invalid class_id for this project"
             )
         ann.class_id = payload.class_id
-    ann.updated_at = datetime.utcnow()
+    ann.updated_at = utc_now()
 
     session.add(ann)
     session.commit()

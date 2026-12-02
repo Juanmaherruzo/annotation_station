@@ -1,7 +1,11 @@
-from datetime import datetime
+from datetime import UTC, datetime
 from enum import Enum
 
 from sqlmodel import Field, Relationship, SQLModel
+
+
+def utc_now() -> datetime:
+    return datetime.now(UTC)
 
 
 class TaskType(str, Enum):
@@ -24,7 +28,7 @@ class Project(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     name: str = Field(index=True)
     task_type: TaskType = Field(default=TaskType.instance_segmentation)
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=utc_now)
 
     classes: list["LabelClass"] = Relationship(back_populates="project")
     images: list["Image"] = Relationship(back_populates="project")
@@ -58,7 +62,7 @@ class Image(SQLModel, table=True):
     width: int
     height: int
     status: ImageStatus = Field(default=ImageStatus.unannotated)
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=utc_now)
 
     project: Project | None = Relationship(back_populates="images")
     annotations: list["Annotation"] = Relationship(back_populates="image")
@@ -75,8 +79,8 @@ class Annotation(SQLModel, table=True):
     class_id: int = Field(foreign_key="labelclass.id")
     # Normalized polygon [[x,y], ...] for segmentation, or [x,y,w,h] for detection
     data: str  # JSON-serialized list
-    created_at: datetime = Field(default_factory=datetime.utcnow)
-    updated_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=utc_now)
+    updated_at: datetime = Field(default_factory=utc_now)
 
     image: Image | None = Relationship(back_populates="annotations")
     label_class: LabelClass | None = Relationship(back_populates="annotations")
