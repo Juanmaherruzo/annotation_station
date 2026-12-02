@@ -13,6 +13,7 @@
 [![SAM](https://img.shields.io/badge/SAM-2.1-0064FF?style=flat-square)](https://github.com/facebookresearch/sam2)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square&logo=windows&logoColor=white)](https://www.microsoft.com/windows)
+[![CI](https://github.com/Juanmaherruzo/annotation_station/actions/workflows/ci.yml/badge.svg)](https://github.com/Juanmaherruzo/annotation_station/actions/workflows/ci.yml)
 
 ---
 
